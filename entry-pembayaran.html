@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Journal Entry - FinCore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<div class="wrapper">
+    <nav id="sidebar">
+        <!-- Brand Logo -->
+        <div class="sidebar-brand-section">
+            <div class="brand-logo">
+                <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+            <span class="brand-name">Aldila</span>
+        </div>
+        
+        <div class="px-3 mb-2"><span class="sidebar-label">Main Menu</span></div>
+
+        <ul class="list-unstyled components">
+            <li><a href="index.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li>
+                <a href="#masterSubmenu" data-bs-toggle="collapse" class="dropdown-toggle"><i class="bi bi-database"></i> Master Data</a>
+                <ul class="collapse list-unstyled" id="masterSubmenu">
+                    <li><a href="formula.html">Formula</a></li>
+                    <li><a href="customers.html">Customers</a></li>
+                    <li><a href="vendors.html">Vendors</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#transSubmenu" data-bs-toggle="collapse" class="dropdown-toggle active" aria-expanded="true"><i class="bi bi-receipt"></i> Transactions</a>
+                <ul class="collapse show list-unstyled" id="transSubmenu">
+                    <li><a href="rencana-produksi.html" class="active">Rencana Produksi</a></li>
+                    <li><a href="sales.html">Sales / Invoices</a></li>
+                    <li><a href="purchase.html">Purchases</a></li>
+                    <li><a href="expenses.html">Expenses</a></li>
+                </ul>
+            </li>
+            <li><a href="reports.html"><i class="bi bi-file-earmark-bar-graph"></i> Reports</a></li>
+            <li><a href="settings.html"><i class="bi bi-gear"></i> Settings</a></li>
+        </ul>
+    </nav>
+
+    <div id="content">
+        <!-- New Topbar Design -->
+        <nav class="navbar navbar-custom">
+            <div class="d-flex align-items-center">
+                <button type="button" id="sidebarCollapse" class="btn btn-link text-dark p-0 me-3"><i class="bi bi-list fs-4"></i></button>
+                <h5 class="mb-0 fw-bold">Pembayaran Hutang</h5>
+            </div>
+            <div class="search-wrapper">
+                <i class="bi bi-search text-muted"></i>
+                <input type="text" placeholder="Search...">
+                <span class="search-badge">⌘ K</span>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="top-icon-btn"><i class="bi bi-envelope"></i><span class="notification-dot"></span></div>
+                <div class="top-icon-btn me-4"><i class="bi bi-bell"></i><span class="notification-dot"></span></div>
+                <div class="profile-widget">
+                    <img src="assets/img/profile.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Pevita+Sarma&background=random&color=fff'" alt="Profile">
+                    <div class="ms-2 d-none d-lg-block">
+                        <div class="fw-bold fs-6 lh-1">Norma Isnawan</div>
+                        <small class="text-muted">Admin</small>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <div class="card mb-4">
+                <div class="card-header py-3"><h6 class="m-0 fw-bold text-primary"><i class="bi bi-search me-2"></i>Cari Tagihan (Hutang)</h6></div>
+                <div class="card-body">
+                    <div class="row align-items-end g-3">
+                        <div class="col-md-6"><label class="form-label">Pilih No. Hutang / Supplier</label><select id="debtSelect" class="form-select"><option value="">-- Pilih Hutang yang akan dibayar --</option></select><div class="form-text text-muted">Hanya menampilkan hutang dengan status Belum Lunas.</div></div>
+                        <div class="col-md-3"><button class="btn btn-primary w-100" id="btnLoadDebt"><i class="bi bi-arrow-right-circle me-1"></i> Muat Detail</button></div>
+                    </div>
+                </div>
+            </div>
+            <div id="paymentFormSection" style="display: none;">
+                <div class="row mb-3">
+                    <div class="col-md-7">
+                        <div class="card h-100">
+                            <div class="card-header bg-white py-3"><h6 class="m-0 fw-bold text-secondary">Informasi Tagihan</h6></div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6"><label class="small text-muted text-uppercase fw-bold">No. Hutang</label><div class="fs-6 fw-bold text-dark" id="dispDebtId">-</div></div>
+                                    <div class="col-md-6"><label class="small text-muted text-uppercase fw-bold">Ref. Rencana Produksi</label><div class="fs-6 text-primary" id="dispRefPlan">-</div></div>
+                                    <div class="col-md-12"><hr class="my-2 opacity-10"></div>
+                                    <div class="col-md-6"><label class="small text-muted text-uppercase fw-bold">Supplier</label><div class="fs-6 fw-bold" id="dispSupplier">-</div></div>
+                                    <div class="col-md-6"><label class="small text-muted text-uppercase fw-bold">Jatuh Tempo</label><div class="fs-6 text-danger" id="dispDueDate">-</div></div>
+                                    <div class="col-md-4 mt-4"><label class="small text-muted mb-1">Total Tagihan</label><div class="fs-6 fw-bold" id="dispTotalAmount">Rp 0</div></div>
+                                    <div class="col-md-4 mt-4"><label class="small text-muted mb-1">Sudah Dibayar</label><div class="fs-6 fw-bold text-success" id="dispPaidAmount">Rp 0</div></div>
+                                    <div class="col-md-4 mt-4"><label class="small text-muted mb-1">Sisa Tagihan</label><div class="fs-5 fw-bolder text-danger" id="dispRemaining">Rp 0</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="card h-100 border-primary border-opacity-25">
+                            <div class="card-header bg-gradient-primary text-white py-3"><h6 class="m-0 fw-bold"><i class="bi bi-wallet2 me-2"></i>Input Pembayaran</h6></div>
+                            <div class="card-body">
+                                <div class="mb-3"><label class="form-label">Tanggal Bayar</label><input type="date" id="payDate" class="form-control"></div>
+                                <div class="mb-3"><label class="form-label">Metode</label><select id="payMethod" class="form-select"><option value="Transfer Bank">Transfer Bank</option><option value="Tunai">Tunai / Kas Kecil</option><option value="Giro">Giro</option></select></div>
+                                <div class="mb-3"><label class="form-label">Nominal (Rp)</label><div class="input-group"><span class="input-group-text bg-light fw-bold">Rp</span><input type="number" id="payAmount" class="form-control fw-bold fs-5 text-end" placeholder="0"></div><div class="form-text text-end" id="amountTextHelper">Maksimal: Rp 0</div></div>
+                                <div class="d-grid mt-4"><button class="btn btn-primary btn-lg" id="btnSavePayment"><i class="bi bi-check-circle me-2"></i>Simpan Pembayaran</button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h5 class="mb-3 fw-bold text-dark">Riwayat Pembayaran Terakhir</h5>
+            <div class="card">
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-hover mb-0 align-middle" id="paymentHistoryTable">
+                        <thead class="table-light"><tr><th>No. Bayar</th><th>Tanggal</th><th>No. Hutang</th><th>Supplier</th><th>Metode</th><th class="text-end">Nominal Bayar</th></tr></thead><tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+    let currentDebt = null; let remainingAmount = 0;
+    const formatRupiah = (num) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(num);
+
+    document.addEventListener('DOMContentLoaded', () => { loadDebtOptions(); loadPaymentHistory(); document.getElementById('payDate').valueAsDate = new Date(); });
+
+    function loadDebtOptions() {
+        const debts = JSON.parse(localStorage.getItem('debts') || '[]');
+        const select = document.getElementById('debtSelect'); select.innerHTML = '<option value="">-- Pilih Hutang --</option>';
+        debts.forEach(d => {
+            if (d.status !== 'Paid') {
+                const paid = d.paidAmount || 0; const sisa = d.totalAmount - paid;
+                if(sisa > 100) { let opt = document.createElement('option'); opt.value = d.id; opt.textContent = `${d.id} - ${d.supplierName} (Sisa: ${formatRupiah(sisa)})`; select.appendChild(opt); }
+            }
+        });
+    }
+
+    document.getElementById('btnLoadDebt').addEventListener('click', () => {
+        const debtId = document.getElementById('debtSelect').value; if (!debtId) return alert("Pilih No. Hutang.");
+        currentDebt = JSON.parse(localStorage.getItem('debts') || '[]').find(d => d.id === debtId);
+        if (!currentDebt) return alert("Data tidak ditemukan.");
+
+        const total = currentDebt.totalAmount; const paid = currentDebt.paidAmount || 0; remainingAmount = total - paid;
+        document.getElementById('dispDebtId').textContent = currentDebt.id; document.getElementById('dispRefPlan').textContent = currentDebt.refPlanId + " (" + currentDebt.customerName + ")";
+        document.getElementById('dispSupplier').textContent = currentDebt.supplierName; document.getElementById('dispDueDate').textContent = currentDebt.dueDate;
+        document.getElementById('dispTotalAmount').textContent = formatRupiah(total); document.getElementById('dispPaidAmount').textContent = formatRupiah(paid);
+        document.getElementById('dispRemaining').textContent = formatRupiah(remainingAmount);
+        document.getElementById('amountTextHelper').textContent = "Maksimal: " + formatRupiah(remainingAmount);
+        document.getElementById('payAmount').value = remainingAmount; document.getElementById('payAmount').max = remainingAmount;
+        document.getElementById('paymentFormSection').style.display = 'block';
+    });
+
+    document.getElementById('btnSavePayment').addEventListener('click', () => {
+        if (!currentDebt) return;
+        const amount = parseFloat(document.getElementById('payAmount').value) || 0;
+        if (amount <= 0 || amount > remainingAmount) return alert("Nominal tidak valid.");
+        const payDate = document.getElementById('payDate').value; if (!payDate) return alert("Isi tanggal.");
+
+        const paymentRecord = { id: 'PAY-' + Date.now().toString().slice(-6), debtId: currentDebt.id, refPlanId: currentDebt.refPlanId, supplierName: currentDebt.supplierName, date: payDate, method: document.getElementById('payMethod').value, amount: amount, createdAt: new Date().toISOString() };
+
+        const debts = JSON.parse(localStorage.getItem('debts') || '[]');
+        const dbIndex = debts.findIndex(d => d.id === currentDebt.id);
+        if (dbIndex !== -1) {
+            const newPaid = (debts[dbIndex].paidAmount || 0) + amount;
+            debts[dbIndex].paidAmount = newPaid;
+            debts[dbIndex].status = newPaid >= debts[dbIndex].totalAmount - 100 ? 'Paid' : 'Partial';
+            localStorage.setItem('debts', JSON.stringify(debts));
+        }
+
+        const payments = JSON.parse(localStorage.getItem('debt_payments') || '[]'); payments.push(paymentRecord);
+        localStorage.setItem('debt_payments', JSON.stringify(payments));
+        alert("Pembayaran Disimpan!"); resetForm(); loadDebtOptions(); loadPaymentHistory();
+    });
+
+    function resetForm() { document.getElementById('paymentFormSection').style.display = 'none'; document.getElementById('debtSelect').value = ""; currentDebt = null; remainingAmount = 0; }
+    function loadPaymentHistory() {
+        const payments = JSON.parse(localStorage.getItem('debt_payments') || '[]'); const tbody = document.querySelector('#paymentHistoryTable tbody'); tbody.innerHTML = '';
+        if (payments.length === 0) { tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Belum ada data.</td></tr>'; return; }
+        payments.reverse().slice(0, 10).forEach(p => {
+            tbody.innerHTML += `<tr><td><span class="badge bg-secondary font-monospace">${p.id}</span></td><td>${p.date}</td><td><span class="small text-muted">${p.debtId}</span></td><td class="fw-bold text-dark">${p.supplierName}</td><td>${p.method}</td><td class="text-end fw-bold text-success">${formatRupiah(p.amount)}</td></tr>`;
+        });
+    }
+</script>
+</body>
+</html>

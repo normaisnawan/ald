@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customers - FinCore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<div class="wrapper">
+    <nav id="sidebar">
+        <!-- Brand Logo -->
+        <div class="sidebar-brand-section">
+            <div class="brand-logo">
+                <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+            <span class="brand-name">Aldila</span>
+        </div>
+        
+        <div class="px-3 mb-2"><span class="sidebar-label">Main Menu</span></div>
+
+        <ul class="list-unstyled components">
+            <li><a href="index.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li>
+                <a href="#masterSubmenu" data-bs-toggle="collapse" class="dropdown-toggle active" aria-expanded="true"><i class="bi bi-database"></i> Master Data</a>
+                <ul class="collapse show list-unstyled" id="masterSubmenu">
+                    <li><a href="master-bahan.html" class="active">Bahan Baku</a></li>
+                    <li><a href="formula.html">Formula</a></li>
+                    <li><a href="customers.html" >Customers</a></li>
+                    <li><a href="vendors.html">Vendors</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#transSubmenu" data-bs-toggle="collapse" class="dropdown-toggle"><i class="bi bi-receipt"></i> Transactions</a>
+                <ul class="collapse list-unstyled" id="transSubmenu">
+                    <li><a href="rencana-produksi.html">Rencana Produksi</a></li>
+                    <li><a href="sales.html">Sales / Invoices</a></li>
+                    <li><a href="purchase.html">Purchases</a></li>
+                    <li><a href="expenses.html">Expenses</a></li>
+                </ul>
+            </li>
+            <li><a href="reports.html"><i class="bi bi-file-earmark-bar-graph"></i> Reports</a></li>
+            <li><a href="settings.html"><i class="bi bi-gear"></i> Settings</a></li>
+        </ul>
+    </nav>
+
+    <div id="content">
+        <!-- New Topbar Design -->
+        <nav class="navbar navbar-custom">
+            <div class="d-flex align-items-center">
+                <button type="button" id="sidebarCollapse" class="btn btn-link text-dark p-0 me-3"><i class="bi bi-list fs-4"></i></button>
+                <h5 class="mb-0 fw-bold">Bahan Baku</h5>
+            </div>
+            <div class="search-wrapper">
+                <i class="bi bi-search text-muted"></i>
+                <input type="text" placeholder="Search customer...">
+                <span class="search-badge">⌘ K</span>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="top-icon-btn"><i class="bi bi-envelope"></i><span class="notification-dot"></span></div>
+                <div class="top-icon-btn me-4"><i class="bi bi-bell"></i><span class="notification-dot"></span></div>
+                <div class="profile-widget">
+                    <img src="assets/img/profile.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Pevita+Sarma&background=random&color=fff'" alt="Profile">
+                    <div class="ms-2 d-none d-lg-block">
+                        <div class="fw-bold fs-6 lh-1">Norma Isnawan</div>
+                        <small class="text-muted">Admin</small>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header py-3"><h6 class="m-0 fw-bold text-primary">Tambah Bahan Baku</h6></div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">Nama Bahan</label>
+                                <input type="text" id="matName" class="form-control" placeholder="Contoh: Tepung Terigu">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Satuan</label>
+                                <select id="matUnit" class="form-select">
+                                    <option value="kg">Kilogram (kg)</option>
+                                    <option value="gram">Gram (gr)</option>
+                                    <option value="liter">Liter (l)</option>
+                                    <option value="ml">Mililiter (ml)</option>
+                                    <option value="pcs">Pcs / Buah</option>
+                                    <option value="paket">Paket</option>
+                                    <option value="butir">Butir</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary w-100" id="btnSaveMat">Simpan Bahan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header py-3"><h6 class="m-0 fw-bold text-dark">Daftar Bahan Baku</h6></div>
+                        <div class="card-body p-0 table-responsive">
+                            <table class="table table-hover mb-0 align-middle" id="matTable">
+                                <thead class="table-light"><tr><th>Kode</th><th>Nama Bahan</th><th>Satuan</th><th>Aksi</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', loadMaterials);
+
+    document.getElementById('btnSaveMat').addEventListener('click', () => {
+        const name = document.getElementById('matName').value;
+        const unit = document.getElementById('matUnit').value;
+        if(!name) return alert('Nama bahan wajib diisi');
+
+        const materials = JSON.parse(localStorage.getItem('materials') || '[]');
+        const newId = 'BB-' + (materials.length + 1).toString().padStart(3, '0');
+        
+        materials.push({ id: newId, name, unit });
+        localStorage.setItem('materials', JSON.stringify(materials));
+        
+        document.getElementById('matName').value = '';
+        loadMaterials();
+        alert('Bahan berhasil disimpan');
+    });
+
+    function loadMaterials() {
+        let materials = JSON.parse(localStorage.getItem('materials'));
+        if (!materials || materials.length === 0) {
+            // Seed default data
+            materials = [
+                {id: 'BB-001', name: 'Daging Ayam', unit: 'kg'},
+                {id: 'BB-002', name: 'Madu Murni', unit: 'ml'},
+                {id: 'BB-003', name: 'Arang Batok', unit: 'gram'},
+                {id: 'BB-004', name: 'Beras Premium', unit: 'kg'},
+                {id: 'BB-005', name: 'Telur Ayam', unit: 'butir'}
+            ];
+            localStorage.setItem('materials', JSON.stringify(materials));
+        }
+
+        const tbody = document.querySelector('#matTable tbody');
+        tbody.innerHTML = '';
+        materials.reverse().forEach(mat => {
+            tbody.innerHTML += `
+                <tr>
+                    <td><span class="font-monospace text-muted">${mat.id}</span></td>
+                    <td class="fw-bold">${mat.name}</td>
+                    <td><span class="badge bg-secondary bg-opacity-10 text-dark">${mat.unit}</span></td>
+                    <td><button class="btn btn-sm btn-outline-danger" onclick="deleteMat('${mat.id}')"><i class="bi bi-trash"></i></button></td>
+                </tr>
+            `;
+        });
+    }
+
+    window.deleteMat = (id) => {
+        if(confirm('Hapus bahan ini?')) {
+            let materials = JSON.parse(localStorage.getItem('materials') || '[]');
+            materials = materials.filter(m => m.id !== id);
+            localStorage.setItem('materials', JSON.stringify(materials));
+            loadMaterials();
+        }
+    }
+</script>
+</body>
+</html>

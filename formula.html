@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customers - FinCore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<div class="wrapper">
+    <nav id="sidebar">
+        <!-- Brand Logo -->
+        <div class="sidebar-brand-section">
+            <div class="brand-logo">
+                <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+            <span class="brand-name">Aldila</span>
+        </div>
+        
+        <div class="px-3 mb-2"><span class="sidebar-label">Main Menu</span></div>
+
+        <ul class="list-unstyled components">
+            <li><a href="index.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li>
+                <a href="#masterSubmenu" data-bs-toggle="collapse" class="dropdown-toggle active" aria-expanded="true"><i class="bi bi-database"></i> Master Data</a>
+                <ul class="collapse show list-unstyled" id="masterSubmenu">
+                    <li><a href="formula.html" class="active">Formula</a></li>
+                    <li><a href="customers.html" >Customers</a></li>
+                    <li><a href="vendors.html">Vendors</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#transSubmenu" data-bs-toggle="collapse" class="dropdown-toggle"><i class="bi bi-receipt"></i> Transactions</a>
+                <ul class="collapse list-unstyled" id="transSubmenu">
+                    <li><a href="rencana-produksi.html">Rencana Produksi</a></li>
+                    <li><a href="sales.html">Sales / Invoices</a></li>
+                    <li><a href="purchase.html">Purchases</a></li>
+                    <li><a href="expenses.html">Expenses</a></li>
+                </ul>
+            </li>
+            <li><a href="reports.html"><i class="bi bi-file-earmark-bar-graph"></i> Reports</a></li>
+            <li><a href="settings.html"><i class="bi bi-gear"></i> Settings</a></li>
+        </ul>
+    </nav>
+
+    <div id="content">
+        <!-- New Topbar Design -->
+        <nav class="navbar navbar-custom">
+            <div class="d-flex align-items-center">
+                <button type="button" id="sidebarCollapse" class="btn btn-link text-dark p-0 me-3"><i class="bi bi-list fs-4"></i></button>
+                <h5 class="mb-0 fw-bold">Formula</h5>
+            </div>
+            <div class="search-wrapper">
+                <i class="bi bi-search text-muted"></i>
+                <input type="text" placeholder="Search customer...">
+                <span class="search-badge">⌘ K</span>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="top-icon-btn"><i class="bi bi-envelope"></i><span class="notification-dot"></span></div>
+                <div class="top-icon-btn me-4"><i class="bi bi-bell"></i><span class="notification-dot"></span></div>
+                <div class="profile-widget">
+                    <img src="assets/img/profile.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Pevita+Sarma&background=random&color=fff'" alt="Profile">
+                    <div class="ms-2 d-none d-lg-block">
+                        <div class="fw-bold fs-6 lh-1">Norma Isnawan</div>
+                        <small class="text-muted">Admin</small>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="card border-primary border-opacity-25">
+                        <div class="card-header bg-primary bg-opacity-10 py-3"><h6 class="m-0 fw-bold text-primary">Buat Formula Baru</h6></div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">Nama Formula / Menu</label>
+                                <input type="text" id="formulaName" class="form-control" placeholder="Contoh: Paket Nasi Ayam">
+                            </div>
+                            <hr class="opacity-10">
+                            <label class="form-label mb-2">Komposisi Bahan</label>
+                            <div id="ingredientsContainer">
+                                <!-- Dynamic Rows -->
+                            </div>
+                            <button class="btn btn-sm btn-outline-secondary w-100 mb-3" id="btnAddRow"><i class="bi bi-plus-circle me-1"></i> Tambah Baris Bahan</button>
+                            
+                            <button class="btn btn-primary w-100" id="btnSaveFormula">Simpan Formula</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <div class="card">
+                        <div class="card-header py-3"><h6 class="m-0 fw-bold text-dark">Daftar Formula</h6></div>
+                        <div class="card-body p-0 table-responsive">
+                            <table class="table table-hover mb-0 align-middle" id="formulaTable">
+                                <thead class="table-light"><tr><th>ID</th><th>Nama Menu</th><th>Jml Bahan</th><th>Aksi</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        loadFormulas();
+        addIngredientRow(); // Add one row by default
+    });
+
+    // Helper to get materials for dropdown
+    function getMaterialOptions() {
+        const materials = JSON.parse(localStorage.getItem('materials') || '[]');
+        return materials.map(m => `<option value="${m.id}|${m.name}|${m.unit}">${m.name} (${m.unit})</option>`).join('');
+    }
+
+    document.getElementById('btnAddRow').addEventListener('click', addIngredientRow);
+
+    function addIngredientRow() {
+        const container = document.getElementById('ingredientsContainer');
+        const rowId = 'row-' + Date.now();
+        const options = getMaterialOptions();
+        
+        const div = document.createElement('div');
+        div.className = 'row g-2 mb-2 align-items-center';
+        div.id = rowId;
+        div.innerHTML = `
+            <div class="col-7">
+                <select class="form-select form-select-sm ing-select">
+                    <option value="">-- Pilih Bahan --</option>
+                    ${options}
+                </select>
+            </div>
+            <div class="col-3">
+                <input type="number" class="form-control form-control-sm ing-qty" placeholder="Qty" step="0.01">
+            </div>
+            <div class="col-2">
+                <button class="btn btn-sm btn-outline-danger w-100" onclick="removeRow('${rowId}')"><i class="bi bi-x"></i></button>
+            </div>
+        `;
+        container.appendChild(div);
+    }
+
+    window.removeRow = (id) => {
+        document.getElementById(id).remove();
+    }
+
+    document.getElementById('btnSaveFormula').addEventListener('click', () => {
+        const name = document.getElementById('formulaName').value;
+        if(!name) return alert('Nama formula harus diisi');
+
+        const ingredients = [];
+        const rows = document.querySelectorAll('#ingredientsContainer .row');
+        
+        let valid = true;
+        rows.forEach(row => {
+            const select = row.querySelector('.ing-select').value;
+            const qty = parseFloat(row.querySelector('.ing-qty').value);
+            
+            if(!select || !qty || qty <= 0) {
+                valid = false;
+            } else {
+                const [id, matName, unit] = select.split('|');
+                ingredients.push({ id, name: matName, unit, qty });
+            }
+        });
+
+        if(!valid) return alert('Pastikan semua baris bahan telah dipilih dan qty valid.');
+        if(ingredients.length === 0) return alert('Minimal pilih 1 bahan.');
+
+        const formulas = JSON.parse(localStorage.getItem('formulas') || '[]');
+        const newId = 'M' + (formulas.length + 1);
+        
+        formulas.push({ id: newId, name, ingredients });
+        localStorage.setItem('formulas', JSON.stringify(formulas));
+
+        alert('Formula berhasil disimpan!');
+        document.getElementById('formulaName').value = '';
+        document.getElementById('ingredientsContainer').innerHTML = '';
+        addIngredientRow();
+        loadFormulas();
+    });
+
+    function loadFormulas() {
+        let formulas = JSON.parse(localStorage.getItem('formulas'));
+        // Seed if empty
+        if (!formulas || formulas.length === 0) {
+            formulas = [
+                {
+                    id: 'M1', 
+                    name: 'Paket Ayam Bakar Madu', 
+                    ingredients: [{name:'Daging Ayam', qty:0.25, unit:'kg'}, {name:'Madu Murni', qty:20, unit:'ml'}]
+                }
+            ];
+            localStorage.setItem('formulas', JSON.stringify(formulas));
+        }
+
+        const tbody = document.querySelector('#formulaTable tbody');
+        tbody.innerHTML = '';
+        formulas.reverse().forEach(f => {
+            tbody.innerHTML += `
+                <tr>
+                    <td><span class="badge bg-secondary font-monospace">${f.id}</span></td>
+                    <td class="fw-bold">${f.name}</td>
+                    <td>${f.ingredients.length} Jenis</td>
+                    <td><button class="btn btn-sm btn-outline-danger" onclick="deleteFormula('${f.id}')"><i class="bi bi-trash"></i></button></td>
+                </tr>
+            `;
+        });
+    }
+
+    window.deleteFormula = (id) => {
+        if(confirm('Hapus formula ini?')) {
+            let formulas = JSON.parse(localStorage.getItem('formulas') || '[]');
+            formulas = formulas.filter(f => f.id !== id);
+            localStorage.setItem('formulas', JSON.stringify(formulas));
+            loadFormulas();
+        }
+    }
+</script>
+</body>
+</html>

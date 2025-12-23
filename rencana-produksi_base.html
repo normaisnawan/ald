@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rencana Produksi - FinCore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root { --primary-color: #4e73df; --sidebar-bg: #4e73df; --sidebar-width: 250px; }
+        body { background-color: #f8f9fc; font-family: 'Segoe UI', sans-serif; }
+        .wrapper { display: flex; width: 100%; align-items: stretch; }
+        #sidebar { min-width: var(--sidebar-width); max-width: var(--sidebar-width); background: var(--sidebar-bg); color: #fff; min-height: 100vh; transition: all 0.3s; }
+        #sidebar .sidebar-brand-section { padding: 20px; display: flex; align-items: center; font-size: 1.5rem; font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        #sidebar ul.components { padding: 20px 0; }
+        #sidebar ul li a { padding: 10px 20px; font-size: 0.95rem; display: block; color: rgba(255,255,255,0.8); text-decoration: none; }
+        #sidebar ul li a:hover, #sidebar ul li a.active { color: #fff; background: rgba(255,255,255,0.1); font-weight: 600; }
+        #content { width: 100%; min-height: 100vh; display: flex; flex-direction: column; }
+        .navbar-custom { background: #fff; box-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15); padding: 15px 30px; display: flex; justify-content: space-between; }
+        .main-container { padding: 30px; }
+        .card { border: none; box-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15); border-radius: 0.5rem; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <nav id="sidebar">
+        <div class="sidebar-brand-section">
+            <div class="brand-logo me-2"><i class="bi bi-lightning-charge-fill"></i></div>
+            <span class="brand-name">Aldila</span>
+        </div>
+        <div class="px-3 mb-2 mt-3"><span class="small text-uppercase text-white-50">Produksi</span></div>
+        <ul class="list-unstyled components">
+            <li><a href="index.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li><a href="formula.html"><i class="bi bi-flask"></i> Master Formula</a></li>
+            <li><a href="rencana-produksi.html" class="active"><i class="bi bi-calendar-check"></i> Rencana Produksi</a></li>
+            <li><a href="pembayaran.html"><i class="bi bi-wallet2"></i> Pembayaran Vendor</a></li>
+        </ul>
+    </nav>
+
+    <div id="content">
+        <nav class="navbar navbar-custom">
+            <h5 class="mb-0 fw-bold text-secondary">Rencana Produksi</h5>
+            <div class="d-flex align-items-center">
+                <div class="fw-bold fs-6 lh-1 text-end">Norma Isnawan<br><small class="text-muted">Admin</small></div>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row align-items-end">
+                        <div class="col-md-5">
+                            <label class="form-label">Pilih Menu</label>
+                            <select id="menuSelect" class="form-select">
+                                <option value="">-- Pilih Formula --</option>
+                                <!-- Diisi via JS -->
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Jumlah Porsi</label>
+                            <input type="number" id="qtyPorsi" class="form-control" value="100">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Tanggal</label>
+                            <input type="date" id="tglProduksi" class="form-control">
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-primary w-100" id="btnHitung">Hitung</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hasil Perhitungan -->
+            <div class="card mb-4" id="resultCard" style="display:none;">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 fw-bold text-primary">Kebutuhan Bahan Baku</h6>
+                    <span id="labelMenuPorsi" class="badge bg-info text-dark"></span>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-bordered mb-0" id="calcTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nama Bahan</th>
+                                <th>Qty / Porsi</th>
+                                <th>Total Qty</th>
+                                <th>Satuan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Hasil JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer bg-white text-end">
+                    <button class="btn btn-success" id="btnSimpanRencana"><i class="bi bi-check-circle"></i> Simpan Rencana Produksi</button>
+                </div>
+            </div>
+
+            <!-- List Rencana -->
+            <h5 class="mb-3">Riwayat Rencana Produksi</h5>
+            <div class="card">
+                <div class="card-body p-0">
+                    <table class="table table-striped mb-0" id="planHistoryTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>No. Rencana</th>
+                                <th>Tanggal</th>
+                                <th>Menu</th>
+                                <th>Porsi</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data Rencana -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- Init Data ---
+    document.getElementById('tglProduksi').valueAsDate = new Date();
+    let currentCalculation = null;
+
+    // Load Formulas to Dropdown
+    const formulas = JSON.parse(localStorage.getItem('formulas')) || [
+         {id: 'M1', name: 'Paket Ayam Bakar', ingredients: [{name:'Ayam', qty:0.25, unit:'kg'}, {name:'Arang', qty:100, unit:'gram'}]}
+    ];
+    localStorage.setItem('formulas', JSON.stringify(formulas)); // Ensure dummy data exists
+
+    const menuSelect = document.getElementById('menuSelect');
+    formulas.forEach(f => {
+        const opt = document.createElement('option');
+        opt.value = f.id;
+        opt.text = f.name;
+        menuSelect.add(opt);
+    });
+
+    // --- Hitung Kebutuhan ---
+    document.getElementById('btnHitung').addEventListener('click', function() {
+        const menuId = menuSelect.value;
+        const porsi = parseInt(document.getElementById('qtyPorsi').value);
+
+        if(!menuId || !porsi) return alert('Pilih menu dan masukkan jumlah porsi!');
+
+        const selectedFormula = formulas.find(f => f.id === menuId);
+        
+        const tbody = document.querySelector('#calcTable tbody');
+        tbody.innerHTML = '';
+        
+        const calculatedIngredients = selectedFormula.ingredients.map(ing => {
+            const total = ing.qty * porsi;
+            return { ...ing, total: total };
+        });
+
+        calculatedIngredients.forEach(item => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>${item.qty}</td>
+                    <td class="fw-bold">${item.total.toLocaleString()}</td>
+                    <td>${item.unit}</td>
+                </tr>
+            `;
+        });
+
+        document.getElementById('labelMenuPorsi').innerText = `${selectedFormula.name} - ${porsi} Porsi`;
+        document.getElementById('resultCard').style.display = 'block';
+
+        // Simpan state sementara di variabel
+        currentCalculation = {
+            menuName: selectedFormula.name,
+            porsi: porsi,
+            ingredients: calculatedIngredients
+        };
+    });
+
+    // --- Simpan Rencana ---
+    document.getElementById('btnSimpanRencana').addEventListener('click', function() {
+        if(!currentCalculation) return;
+
+        const planId = 'PLAN-' + Math.floor(Math.random() * 10000);
+        const planData = {
+            id: planId,
+            date: document.getElementById('tglProduksi').value,
+            ...currentCalculation
+        };
+
+        let plans = JSON.parse(localStorage.getItem('plans')) || [];
+        plans.push(planData);
+        localStorage.setItem('plans', JSON.stringify(plans));
+
+        alert('Rencana Produksi Disimpan: ' + planId);
+        document.getElementById('resultCard').style.display = 'none';
+        loadPlans();
+    });
+
+    // --- Load History Plans ---
+    function loadPlans() {
+        let plans = JSON.parse(localStorage.getItem('plans')) || [];
+        const tbody = document.querySelector('#planHistoryTable tbody');
+        tbody.innerHTML = '';
+        plans.reverse().forEach(p => {
+            tbody.innerHTML += `
+                <tr>
+                    <td><span class="badge bg-secondary">${p.id}</span></td>
+                    <td>${p.date}</td>
+                    <td>${p.menuName}</td>
+                    <td>${p.porsi}</td>
+                    <td><span class="badge bg-warning text-dark">Pending Payment</span></td>
+                </tr>
+            `;
+        });
+    }
+    loadPlans();
+</script>
+</body>
+</html>

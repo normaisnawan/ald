@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports - FinCore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<div class="wrapper">
+    <nav id="sidebar">
+        <!-- Brand Logo -->
+        <div class="sidebar-brand-section">
+            <div class="brand-logo">
+                <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+            <span class="brand-name">Aldila</span>
+        </div>
+        
+        <div class="px-3 mb-2"><span class="sidebar-label">Main Menu</span></div>
+
+        <ul class="list-unstyled components">
+            <li><a href="index.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li><a href="#masterSubmenu" data-bs-toggle="collapse"><i class="bi bi-database"></i> Master Data</a>
+                 <ul class="collapse list-unstyled" id="masterSubmenu">
+                    <li><a href="formula.html">Formula</a></li>
+                    <li><a href="customers.html">Customers</a></li>
+                    <li><a href="vendors.html">Vendors</a></li>
+                </ul>
+            </li>
+            <li><a href="#transSubmenu" data-bs-toggle="collapse"><i class="bi bi-receipt"></i> Transactions</a>
+                <ul class="collapse list-unstyled" id="transSubmenu">
+                    <li><a href="rencana-produksi.html">Rencana Produksi</a></li>
+                    <li><a href="sales.html">Sales / Invoices</a></li>
+                    <li><a href="purchase.html">Purchases</a></li>
+                    <li><a href="expenses.html">Expenses</a></li>
+                </ul>
+            </li>
+            <li><a href="reports.html" class="active"><i class="bi bi-file-earmark-bar-graph"></i> Reports</a></li>
+            <li><a href="settings.html"><i class="bi bi-gear"></i> Settings</a></li>
+        </ul>
+    </nav>
+
+    <div id="content">
+        <!-- New Topbar Design -->
+        <nav class="navbar navbar-custom">
+            <div class="d-flex align-items-center">
+                <button type="button" id="sidebarCollapse" class="btn btn-link text-dark p-0 me-3"><i class="bi bi-list fs-4"></i></button>
+                <h5 class="mb-0 fw-bold">Laporan Keuangan</h5>
+            </div>
+            <div class="search-wrapper">
+                <i class="bi bi-search text-muted"></i>
+                <input type="text" placeholder="Search report...">
+                <span class="search-badge">⌘ K</span>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="top-icon-btn"><i class="bi bi-envelope"></i><span class="notification-dot"></span></div>
+                <div class="top-icon-btn me-4"><i class="bi bi-bell"></i><span class="notification-dot"></span></div>
+                <div class="profile-widget">
+                    <img src="assets/img/profile.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Pevita+Sarma&background=random&color=fff'" alt="Profile">
+                    <div class="ms-2 d-none d-lg-block">
+                        <div class="fw-bold fs-6 lh-1">Norma Isnawan</div>
+                        <small class="text-muted">Admin</small>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <!-- Filter -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row align-items-end">
+                        <div class="col-md-4">
+                            <label class="form-label">Filter Supplier</label>
+                            <select id="supplierFilter" class="form-select">
+                                <option value="all">Semua Supplier</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-primary w-100" id="btnFilter">Tampilkan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-start border-4 border-primary">
+                        <div class="card-body">
+                            <small class="text-muted text-uppercase fw-bold">Total Hutang</small>
+                            <h4 class="fw-bold mt-1" id="sumTotal">Rp 0</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-start border-4 border-success">
+                        <div class="card-body">
+                            <small class="text-muted text-uppercase fw-bold">Sudah Dibayar</small>
+                            <h4 class="fw-bold mt-1 text-success" id="sumPaid">Rp 0</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-start border-4 border-danger">
+                        <div class="card-body">
+                            <small class="text-muted text-uppercase fw-bold">Belum Dibayar (Outstanding)</small>
+                            <h4 class="fw-bold mt-1 text-danger" id="sumOutstanding">Rp 0</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-hover mb-0 align-middle" id="reportTable">
+                        <thead class="table-light"><tr><th>ID Hutang</th><th>Tgl Jatuh Tempo</th><th>Supplier</th><th class="text-end">Total</th><th class="text-end">Dibayar</th><th class="text-end">Sisa</th><th>Status</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+    const formatRupiah = (num) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(num);
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        loadSuppliers();
+        renderReport();
+    });
+
+    function loadSuppliers() {
+        // Extract unique suppliers from debts
+        const debts = JSON.parse(localStorage.getItem('debts') || '[]');
+        const suppliers = [...new Set(debts.map(d => d.supplierName))];
+        const select = document.getElementById('supplierFilter');
+        suppliers.forEach(s => {
+            select.innerHTML += `<option value="${s}">${s}</option>`;
+        });
+    }
+
+    document.getElementById('btnFilter').addEventListener('click', renderReport);
+
+    function renderReport() {
+        const filter = document.getElementById('supplierFilter').value;
+        const debts = JSON.parse(localStorage.getItem('debts') || '[]');
+        
+        let filtered = debts;
+        if(filter !== 'all') {
+            filtered = debts.filter(d => d.supplierName === filter);
+        }
+
+        const tbody = document.querySelector('#reportTable tbody');
+        tbody.innerHTML = '';
+        
+        let tTotal = 0, tPaid = 0, tOut = 0;
+
+        filtered.forEach(d => {
+            const paid = d.paidAmount || 0;
+            const outstanding = d.totalAmount - paid;
+            
+            tTotal += d.totalAmount;
+            tPaid += paid;
+            tOut += outstanding;
+
+            tbody.innerHTML += `
+                <tr>
+                    <td><span class="font-monospace text-muted">${d.id}</span></td>
+                    <td>${d.dueDate}</td>
+                    <td class="fw-bold">${d.supplierName}</td>
+                    <td class="text-end">${formatRupiah(d.totalAmount)}</td>
+                    <td class="text-end text-success">${formatRupiah(paid)}</td>
+                    <td class="text-end text-danger fw-bold">${formatRupiah(outstanding)}</td>
+                    <td><span class="badge ${d.status === 'Paid' ? 'bg-success' : 'bg-warning text-dark'}">${d.status}</span></td>
+                </tr>
+            `;
+        });
+
+        document.getElementById('sumTotal').textContent = formatRupiah(tTotal);
+        document.getElementById('sumPaid').textContent = formatRupiah(tPaid);
+        document.getElementById('sumOutstanding').textContent = formatRupiah(tOut);
+    }
+</script>
+</body>
+</html>

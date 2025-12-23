@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Master Formula - FinCore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root { --primary-color: #4e73df; --sidebar-bg: #4e73df; --sidebar-width: 250px; }
+        body { background-color: #f8f9fc; font-family: 'Segoe UI', sans-serif; }
+        .wrapper { display: flex; width: 100%; align-items: stretch; }
+        #sidebar { min-width: var(--sidebar-width); max-width: var(--sidebar-width); background: var(--sidebar-bg); color: #fff; min-height: 100vh; transition: all 0.3s; }
+        #sidebar .sidebar-brand-section { padding: 20px; display: flex; align-items: center; font-size: 1.5rem; font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        #sidebar ul.components { padding: 20px 0; }
+        #sidebar ul li a { padding: 10px 20px; font-size: 0.95rem; display: block; color: rgba(255,255,255,0.8); text-decoration: none; }
+        #sidebar ul li a:hover, #sidebar ul li a.active { color: #fff; background: rgba(255,255,255,0.1); font-weight: 600; }
+        #content { width: 100%; min-height: 100vh; display: flex; flex-direction: column; }
+        .navbar-custom { background: #fff; box-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15); padding: 15px 30px; display: flex; justify-content: space-between; }
+        .main-container { padding: 30px; }
+        .card { border: none; box-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15); border-radius: 0.5rem; }
+        .btn-primary { background-color: var(--primary-color); border-color: var(--primary-color); }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <nav id="sidebar">
+        <div class="sidebar-brand-section">
+            <div class="brand-logo me-2"><i class="bi bi-lightning-charge-fill"></i></div>
+            <span class="brand-name">Aldila</span>
+        </div>
+        <div class="px-3 mb-2 mt-3"><span class="small text-uppercase text-white-50">Produksi</span></div>
+        <ul class="list-unstyled components">
+            <li><a href="index.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li><a href="formula.html" class="active"><i class="bi bi-flask"></i> Master Formula</a></li>
+            <li><a href="rencana-produksi.html"><i class="bi bi-calendar-check"></i> Rencana Produksi</a></li>
+            <li><a href="pembayaran.html"><i class="bi bi-wallet2"></i> Pembayaran Vendor</a></li>
+        </ul>
+    </nav>
+
+    <div id="content">
+        <nav class="navbar navbar-custom">
+            <h5 class="mb-0 fw-bold text-secondary">Master Formula Katering</h5>
+            <div class="d-flex align-items-center">
+                <div class="fw-bold fs-6 lh-1 text-end">Norma Isnawan<br><small class="text-muted">Admin</small></div>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <!-- Form Input Formula -->
+            <div class="card mb-4">
+                <div class="card-header bg-white py-3">
+                    <h6 class="m-0 fw-bold text-primary">Buat Formula Baru</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nama Menu</label>
+                        <input type="text" id="menuName" class="form-control" placeholder="Contoh: Paket Nasi Bakso">
+                    </div>
+
+                    <h6 class="mt-4 mb-3">Komposisi Bahan Baku (Per Porsi)</h6>
+                    <table class="table table-bordered" id="ingredientTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nama Bahan</th>
+                                <th width="20%">Qty / Porsi</th>
+                                <th width="20%">Satuan</th>
+                                <th width="10%">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="text" class="form-control" placeholder="Nama bahan (mis: Daging)"></td>
+                                <td><input type="number" step="0.01" class="form-control" placeholder="0"></td>
+                                <td>
+                                    <select class="form-select">
+                                        <option value="kg">kg</option>
+                                        <option value="gram">gram</option>
+                                        <option value="pcs">pcs</option>
+                                        <option value="liter">liter</option>
+                                    </select>
+                                </td>
+                                <td class="text-center"><button class="btn btn-danger btn-sm delete-row"><i class="bi bi-trash"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="btn btn-secondary btn-sm mb-3" id="addMoreRow"><i class="bi bi-plus-circle"></i> Tambah Bahan</button>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button class="btn btn-primary" id="saveFormula"><i class="bi bi-save"></i> Simpan Formula</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List Formula -->
+            <div class="card">
+                <div class="card-header bg-white py-3">
+                    <h6 class="m-0 fw-bold text-primary">Daftar Formula Tersimpan</h6>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-striped mb-0" id="savedFormulasTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nama Menu</th>
+                                <th>Jumlah Bahan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data akan dimuat disini -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- Logic Master Formula ---
+    
+    // 1. Tambah Baris
+    document.getElementById('addMoreRow').addEventListener('click', function() {
+        const table = document.getElementById('ingredientTable').getElementsByTagName('tbody')[0];
+        const newRow = table.insertRow();
+        newRow.innerHTML = `
+            <td><input type="text" class="form-control" placeholder="Nama bahan"></td>
+            <td><input type="number" step="0.01" class="form-control" placeholder="0"></td>
+            <td>
+                <select class="form-select">
+                    <option value="kg">kg</option>
+                    <option value="gram">gram</option>
+                    <option value="pcs">pcs</option>
+                    <option value="liter">liter</option>
+                </select>
+            </td>
+            <td class="text-center"><button class="btn btn-danger btn-sm delete-row"><i class="bi bi-trash"></i></button></td>
+        `;
+    });
+
+    // 2. Hapus Baris (Event Delegation)
+    document.querySelector('#ingredientTable').addEventListener('click', function(e) {
+        if(e.target.closest('.delete-row')) {
+            const tbody = document.querySelector('#ingredientTable tbody');
+            if(tbody.rows.length > 1) {
+                e.target.closest('tr').remove();
+            } else {
+                alert("Minimal satu baris bahan diperlukan.");
+            }
+        }
+    });
+
+    // 3. Simpan Formula ke LocalStorage
+    document.getElementById('saveFormula').addEventListener('click', function() {
+        const menuName = document.getElementById('menuName').value;
+        if(!menuName) return alert('Nama Menu harus diisi!');
+
+        const ingredients = [];
+        const rows = document.querySelectorAll('#ingredientTable tbody tr');
+        
+        rows.forEach(row => {
+            const inputs = row.querySelectorAll('input, select');
+            if(inputs[0].value && inputs[1].value) {
+                ingredients.push({
+                    name: inputs[0].value,
+                    qty: parseFloat(inputs[1].value),
+                    unit: inputs[2].value
+                });
+            }
+        });
+
+        if(ingredients.length === 0) return alert('Minimal isi satu bahan baku!');
+
+        const formulaData = {
+            id: 'MENU-' + Date.now(),
+            name: menuName,
+            ingredients: ingredients
+        };
+
+        // Get existing or init empty array
+        let formulas = JSON.parse(localStorage.getItem('formulas')) || [];
+        formulas.push(formulaData);
+        localStorage.setItem('formulas', JSON.stringify(formulas));
+
+        alert('Formula berhasil disimpan!');
+        loadSavedFormulas();
+        document.getElementById('menuName').value = '';
+        // Reset rows to 1
+        document.querySelector('#ingredientTable tbody').innerHTML = `<tr><td><input type="text" class="form-control" placeholder="Nama bahan"></td><td><input type="number" step="0.01" class="form-control" placeholder="0"></td><td><select class="form-select"><option value="kg">kg</option><option value="gram">gram</option><option value="pcs">pcs</option><option value="liter">liter</option></select></td><td class="text-center"><button class="btn btn-danger btn-sm delete-row"><i class="bi bi-trash"></i></button></td></tr>`;
+    });
+
+    // 4. Load Data (Dummy + LocalStorage)
+    function loadSavedFormulas() {
+        let formulas = JSON.parse(localStorage.getItem('formulas'));
+        
+        // Dummy Data jika kosong
+        if (!formulas || formulas.length === 0) {
+            formulas = [
+                {id: 'M1', name: 'Paket Ayam Bakar', ingredients: [{name:'Ayam', qty:0.25, unit:'kg'}, {name:'Arang', qty:100, unit:'gram'}]}
+            ];
+            localStorage.setItem('formulas', JSON.stringify(formulas));
+        }
+
+        const tbody = document.querySelector('#savedFormulasTable tbody');
+        tbody.innerHTML = '';
+        formulas.forEach(f => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${f.name}</td>
+                    <td>${f.ingredients.length} Jenis Bahan</td>
+                    <td><button class="btn btn-sm btn-outline-primary" disabled>Lihat</button></td>
+                </tr>
+            `;
+        });
+    }
+
+    // Init
+    loadSavedFormulas();
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customers - FinCore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<div class="wrapper">
+    <nav id="sidebar">
+        <!-- Brand Logo -->
+        <div class="sidebar-brand-section">
+            <div class="brand-logo">
+                <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+            <span class="brand-name">Aldila</span>
+        </div>
+        
+        <div class="px-3 mb-2"><span class="sidebar-label">Main Menu</span></div>
+
+        <ul class="list-unstyled components">
+            <li><a href="index.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li>
+                <a href="#masterSubmenu" data-bs-toggle="collapse" class="dropdown-toggle active" aria-expanded="true"><i class="bi bi-database"></i> Master Data</a>
+                <ul class="collapse show list-unstyled" id="masterSubmenu">
+                    <li><a href="master-bahan.html" class="active">Bahan Baku</a></li>
+                    <li><a href="formula.html">Formula</a></li>
+                    <li><a href="customers.html" >Customers</a></li>
+                    <li><a href="vendors.html">Vendors</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#transSubmenu" data-bs-toggle="collapse" class="dropdown-toggle"><i class="bi bi-receipt"></i> Transactions</a>
+                <ul class="collapse list-unstyled" id="transSubmenu">
+                    <li><a href="rencana-produksi.html">Rencana Produksi</a></li>
+                    <li><a href="sales.html">Sales / Invoices</a></li>
+                    <li><a href="purchase.html">Purchases</a></li>
+                    <li><a href="expenses.html">Expenses</a></li>
+                </ul>
+            </li>
+            <li><a href="reports.html"><i class="bi bi-file-earmark-bar-graph"></i> Reports</a></li>
+            <li><a href="settings.html"><i class="bi bi-gear"></i> Settings</a></li>
+        </ul>
+    </nav>
+
+    <div id="content">
+        <!-- New Topbar Design -->
+        <nav class="navbar navbar-custom">
+            <div class="d-flex align-items-center">
+                <button type="button" id="sidebarCollapse" class="btn btn-link text-dark p-0 me-3"><i class="bi bi-list fs-4"></i></button>
+                <h5 class="mb-0 fw-bold">Akun</h5>
+            </div>
+            <div class="search-wrapper">
+                <i class="bi bi-search text-muted"></i>
+                <input type="text" placeholder="Search customer...">
+                <span class="search-badge">⌘ K</span>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="top-icon-btn"><i class="bi bi-envelope"></i><span class="notification-dot"></span></div>
+                <div class="top-icon-btn me-4"><i class="bi bi-bell"></i><span class="notification-dot"></span></div>
+                <div class="profile-widget">
+                    <img src="assets/img/profile.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Pevita+Sarma&background=random&color=fff'" alt="Profile">
+                    <div class="ms-2 d-none d-lg-block">
+                        <div class="fw-bold fs-6 lh-1">Norma Isnawan</div>
+                        <small class="text-muted">Admin</small>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header py-3"><h6 class="m-0 fw-bold text-primary">Tambah Akun Baru</h6></div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">Nama Akun / Pos</label>
+                                <input type="text" id="accName" class="form-control" placeholder="Contoh: Biaya Listrik">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Tipe Akun</label>
+                                <select id="accType" class="form-select">
+                                    <option value="Expense">Pengeluaran (Biaya)</option>
+                                    <option value="Income">Pemasukan (Pendapatan)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary w-100" id="btnSaveAcc">Simpan Akun</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header py-3"><h6 class="m-0 fw-bold text-dark">Daftar Akun</h6></div>
+                        <div class="card-body p-0 table-responsive">
+                            <table class="table table-hover mb-0 align-middle" id="accTable">
+                                <thead class="table-light"><tr><th>Kode</th><th>Nama Akun</th><th>Tipe</th><th>Aksi</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        loadAccounts();
+    });
+
+    const btnSave = document.getElementById('btnSaveAcc');
+    btnSave.addEventListener('click', () => {
+        const name = document.getElementById('accName').value;
+        const type = document.getElementById('accType').value;
+        if(!name) return alert('Nama akun wajib diisi');
+
+        const accounts = JSON.parse(localStorage.getItem('accounts') || '[]');
+        const newId = 'AK-' + (accounts.length + 1).toString().padStart(3, '0');
+        
+        accounts.push({ id: newId, name, type });
+        localStorage.setItem('accounts', JSON.stringify(accounts));
+        
+        document.getElementById('accName').value = '';
+        loadAccounts();
+        alert('Akun berhasil disimpan');
+    });
+
+    function loadAccounts() {
+        let accounts = JSON.parse(localStorage.getItem('accounts'));
+        // Seed default data if empty
+        if (!accounts || accounts.length === 0) {
+            accounts = [
+                {id: 'AK-001', name: 'Gaji Karyawan', type: 'Expense'},
+                {id: 'AK-002', name: 'Listrik & Air', type: 'Expense'},
+                {id: 'AK-003', name: 'Sewa Gedung', type: 'Expense'},
+                {id: 'AK-004', name: 'Transportasi', type: 'Expense'},
+                {id: 'AK-005', name: 'Bunga Bank', type: 'Income'},
+                {id: 'AK-006', name: 'Penjualan Aset Bekas', type: 'Income'}
+            ];
+            localStorage.setItem('accounts', JSON.stringify(accounts));
+        }
+
+        const tbody = document.querySelector('#accTable tbody');
+        tbody.innerHTML = '';
+        accounts.forEach(acc => {
+            const badgeClass = acc.type === 'Expense' ? 'bg-danger bg-opacity-10 text-danger' : 'bg-success bg-opacity-10 text-success';
+            tbody.innerHTML += `
+                <tr>
+                    <td><span class="font-monospace text-muted">${acc.id}</span></td>
+                    <td class="fw-bold">${acc.name}</td>
+                    <td><span class="badge ${badgeClass}">${acc.type === 'Expense' ? 'Pengeluaran' : 'Pemasukan'}</span></td>
+                    <td><button class="btn btn-sm btn-outline-danger" onclick="deleteAcc('${acc.id}')"><i class="bi bi-trash"></i></button></td>
+                </tr>
+            `;
+        });
+    }
+
+    window.deleteAcc = (id) => {
+        if(confirm('Hapus akun ini?')) {
+            let accounts = JSON.parse(localStorage.getItem('accounts') || '[]');
+            accounts = accounts.filter(a => a.id !== id);
+            localStorage.setItem('accounts', JSON.stringify(accounts));
+            loadAccounts();
+        }
+    }
+</script>
+</body>
+</html>
